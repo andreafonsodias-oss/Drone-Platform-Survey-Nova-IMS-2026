@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drone Platform Survey — Nova IMS 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --navy: #1a2744;
+    --blue: #1a6fad;
+    --light-blue: #e8f1fb;
+    --accent: #e8993a;
+    --text: #1e2a3a;
+    --muted: #6b7a8f;
+    --border: #d0dae8;
+    --bg: #f7f9fc;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .header {
+    background: var(--navy);
+    padding: 48px 0 40px;
+    text-align: center;
+  }
+  .header-inner { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .header-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    color: white;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .header p {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+  }
+  .header-meta {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .intro-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .intro-card strong { color: var(--text); }
+
+  /* Section */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-badge {
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+  }
+
+  /* Control variables */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 520px) { .controls-grid { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .field select, .field input {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .field select:focus, .field input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(26,111,173,0.1);
+  }
+
+  /* Likert question */
+  .q-block {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .q-block:hover { border-color: var(--blue); box-shadow: 0 2px 12px rgba(26,111,173,0.06); }
+  .q-block.answered { border-left: 3px solid var(--blue); }
+
+  .q-num {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--blue);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .likert {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .likert-option { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .likert-option input[type=radio] { display: none; }
+  .likert-btn {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: white;
+  }
+  .likert-option input[type=radio]:checked + .likert-btn {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+    transform: scale(1.1);
+  }
+  .likert-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .likert-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .likert-ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Q13b */
+  .q13b-block {
+    background: #fffbf2;
+    border: 1px solid #f0d9a0;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .q13b-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .commission-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .commission-option input[type=radio] { display: none; }
+  .commission-btn {
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: white;
+  }
+  .commission-option input:checked + .commission-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* Progress */
+  .progress-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+  }
+  .progress-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+  .progress-text { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* Submit */
+  .submit-section { text-align: center; padding-top: 32px; }
+  .submit-btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.3px;
+  }
+  .submit-btn:hover { background: var(--blue); transform: translateY(-1px); }
+  .submit-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+
+  /* Thank you */
+  #thankyou {
+    display: none;
+    text-align: center;
+    padding: 80px 24px;
+  }
+  #thankyou .ty-icon { font-size: 48px; margin-bottom: 20px; }
+  #thankyou h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  #thankyou p { color: var(--muted); font-size: 15px; max-width: 480px; margin: 0 auto; }
+
+  /* Validation */
+  .q-block.error { border-color: #e05c5c; border-left: 3px solid #e05c5c; }
+  .error-msg { font-size: 12px; color: #e05c5c; margin-top: 6px; display: none; }
+  .q-block.error .error-msg { display: block; }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-tag">Research Survey · Nova IMS 2026</div>
+    <h1>Platform Business Models for European B2B Drone Services</h1>
+    <p>Platform Business Models for Commercial Drone Services</p>
+    <div class="header-meta">
+      <span class="meta-chip">≈ 8 minutes</span>
+      <span class="meta-chip">Anonymous</span>
+      <span class="meta-chip">GDPR compliant</span>
+      <span class="meta-chip">Medical delivery &amp; Infrastructure inspection</span>
+    </div>
+  </div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">0 of 16 answered</div>
+  </div>
+</div>
+
+<div class="container" id="mainForm">
+
+  <div class="intro-card">
+    <strong>About this survey.</strong> This study is part of a Master's dissertation at Nova IMS (Universidade Nova de Lisboa), investigating what platform business model conditions determine value creation and capture in European commercial drone services. Your responses are <strong>anonymous</strong>, used solely for academic research, and processed in compliance with GDPR. The survey takes approximately 8 minutes. If you have questions, contact <strong>andre.dias@novaims.unl.pt</strong>
+  </div>
+
+  <!-- CONTROL VARIABLES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">Background</span>
+      <span class="section-title">Your profile</span>
+    </div>
+    <div class="controls-grid">
+      <div class="field">
+        <label>Your role</label>
+        <select id="cv_profile" required>
+          <option value="">Select...</option>
+          <option>Drone operator — medical delivery</option>
+          <option>Drone operator — infrastructure inspection</option>
+          <option>Drone operator — both segments</option>
+          <option>B2B client — healthcare / hospital</option>
+          <option>B2B client — energy / infrastructure utility</option>
+          <option>Platform provider / USSP</option>
+          <option>Regulator / authority</option>
+          <option>Manufacturer / technology provider</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Primary segment</label>
+        <select id="cv_segment" required>
+          <option value="">Select...</option>
+          <option>Medical delivery</option>
+          <option>Infrastructure inspection</option>
+          <option>Both equally</option>
+          <option>Neither / other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Country of operations</label>
+        <select id="cv_country">
+          <option value="">Select...</option>
+          <option>Portugal</option><option>Spain</option><option>Germany</option>
+          <option>France</option><option>Netherlands</option><option>Belgium</option>
+          <option>Ireland</option><option>Italy</option><option>Norway</option>
+          <option>Sweden</option><option>Denmark</option><option>Switzerland</option>
+          <option>United Kingdom</option><option>Other EU</option><option>Non-EU Europe</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Organisation size</label>
+        <select id="cv_size">
+          <option value="">Select...</option>
+          <option>1–10 employees</option>
+          <option>11–50 employees</option>
+          <option>51–200 employees</option>
+          <option>201–1000 employees</option>
+          <option>&gt; 1000 employees</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- P1 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">P1</span>
+      <span class="section-title">Regulatory compliance capability</span>
+    </div>
+    <div class="intro-card">
+      The following questions are about <strong>regulatory compliance</strong> — by which we mean the EASA authorisation workflows, operator certification, and audit documentation required to operate commercially in European airspace. We are interested in whether compliance is perceived as a barrier, a baseline expectation, or a platform capability that creates value.
+    </div>
+
+    <div class="q-block" id="qb1">
+      <div class="q-num">Q1 · Compliance — EASA authorisation automation</div>
+      <div class="q-text">EASA authorisation workflow automation would measurably reduce compliance workload and accelerate procurement approval for my organisation.</div>
+      <div class="likert" id="likert_q1"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+
+    <div class="q-block" id="qb2">
+      <div class="q-num">Q2 · Compliance — Operator certification management</div>
+      <div class="q-text">Operator certification management on a platform increases my confidence in service quality and regulatory compliance.</div>
+      <div class="likert" id="likert_q2"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+
+    <div class="q-block" id="qb3">
+      <div class="q-num">Q3 · Compliance — Competitive differentiation</div>
+      <div class="q-text">Regulatory compliance as a platform feature creates meaningful competitive differentiation in my B2B segment.</div>
+      <div class="likert" id="likert_q3"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+  </div>
+
+  <!-- P2 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">P2</span>
+      <span class="section-title">AI data intelligence capability</span>
+    </div>
+    <div class="intro-card">
+      The following questions are about <strong>data intelligence</strong> — by which we mean how platforms convert operational flight data into actionable insights, not just raw data storage. This includes automated analysis, anomaly detection, and aggregate benchmarks across multiple operators that no single operator can produce independently.
+    </div>
+
+    <div class="q-block" id="qb4">
+      <div class="q-num">Q4 · AI — Platform network intelligence</div>
+      <div class="q-text">The AI capabilities of a shared drone service platform would generate operational insights not achievable with my organisation's data alone.</div>
+      <div class="likert" id="likert_q4"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+
+    <div class="q-block" id="qb5">
+      <div class="q-num">Q5 · AI — Cross-operator value</div>
+      <div class="q-text">Platform-level AI intelligence — cross-operator routing optimisation, predictive maintenance benchmarks — creates value I cannot replicate with a single-operator system.</div>
+      <div class="likert" id="likert_q5"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+
+    <div class="q-block" id="qb6">
+      <div class="q-num">Q6 · AI — Aggregate cross-operator intelligence</div>
+      <div class="q-text">Aggregate platform analytics across multiple operators generate insights valuable to my organisation that I cannot produce independently.</div>
+      <div class="likert" id="likert_q6"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+  </div>
+
+  <!-- P3 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">P3</span>
+      <span class="section-title">Operator governance conditions</span>
+    </div>
+    <div class="intro-card">
+      The following questions are about <strong>platform governance</strong> — the rules and conditions under which operators participate in a platform ecosystem. This includes data ownership, the freedom to work with multiple platforms simultaneously (multi-homing), quality assurance standards, and technical integration. API integration in particular determines whether the platform connects to the client's core business systems (ERP, asset management, clinical logistics) — the difference between a peripheral tool and an embedded part of how the organisation operates.
+    </div>
+
+    <div class="q-block" id="qb7">
+      <div class="q-num">Q7 · Governance — Data ownership transparency</div>
+      <div class="q-text">Transparent data ownership (operators retain raw data; platform licenses aggregated insights only) increases my willingness to participate in a drone service platform.</div>
+      <div class="likert" id="likert_q7"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+
+    <div class="q-block" id="qb8">
+      <div class="q-num">Q8 · Governance — Multi-homing and quality assurance</div>
+      <div class="q-text">Multi-homing permission (operating across multiple platforms) and quality assurance mechanisms are necessary conditions for my platform participation.</div>
+      <div class="likert" id="likert_q8"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+
+    <div class="q-block" id="qb9">
+      <div class="q-num">Q9 · Governance — API integration</div>
+      <div class="q-text">API integration with my existing systems (ERP, healthcare records, asset management) is a prerequisite for adopting a drone service platform.</div>
+      <div class="likert" id="likert_q9"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+  </div>
+
+  <!-- P4 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">P4</span>
+      <span class="section-title">Client adoption conditions</span>
+    </div>
+    <div class="intro-card">
+      The final questions are about <strong>client adoption</strong> — the conditions organisations assess before committing to platform-mediated drone services. This includes procurement readiness, budget frameworks, digital transformation maturity, and how public acceptance of drone operations factors into deployment decisions.
+    </div>
+
+    <div class="q-block" id="qb10">
+      <div class="q-num">Q10 · Adoption — Procurement readiness</div>
+      <div class="q-text">My organisation has identifiable budget and procurement frameworks compatible with platform-mediated drone contracts.</div>
+      <div class="likert" id="likert_q10"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+
+    <div class="q-block" id="qb11">
+      <div class="q-num">Q11 · Adoption — Societal acceptance</div>
+      <div class="q-text">Community or public acceptance of drone operations in our operational area is a condition my organisation assesses before committing to drone platform adoption.</div>
+      <div class="likert" id="likert_q11"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+
+    <div class="q-block" id="qb12">
+      <div class="q-num">Q12 · Adoption — Digital transformation maturity</div>
+      <div class="q-text">Our digital transformation maturity enables integration of drone platform data into existing workflows and decision-making.</div>
+      <div class="likert" id="likert_q12"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+      <div class="error-msg">Please select a response.</div>
+    </div>
+  </div>
+
+  <!-- P4 B2C -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">P4 · B2C</span>
+      <span class="section-title">Digital economy horizon (operators)</span>
+    </div>
+    <div class="intro-card">
+      The following two questions are <strong>for operators only</strong> and are prospective — they explore whether you anticipate extending your platform-mediated services to individual consumers, and whether the B2B infrastructure you are building is the asset that enables that transition.
+    </div>
+
+    <div class="q-block" id="qb13">
+      <div class="q-num">Q13 · B2C — Consumer market horizon · Operators only</div>
+      <div class="q-text">My organisation anticipates extending platform-mediated drone services to individual consumers (B2C) within the next three to five years.</div>
+      <div class="likert" id="likert_q13"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+    </div>
+
+    <div class="q-block" id="qb14">
+      <div class="q-num">Q14 · B2C — B2B assets as B2C enabler · Operators only</div>
+      <div class="q-text">The compliance infrastructure and data intelligence capabilities built for B2B operations are the critical assets that will enable future B2C market entry — not replicable by B2C-native competitors.</div>
+      <div class="likert" id="likert_q14"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+    </div>
+  </div>
+
+  <!-- Mediators -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">Mediators</span>
+      <span class="section-title">Platform participation intent</span>
+    </div>
+    <div class="intro-card">
+      The following two questions assess your organisation's current or intended level of platform participation. These apply to <strong>all respondent profiles</strong>.
+    </div>
+
+    <div class="q-block" id="qb_op1">
+      <div class="q-num">OP1 · Operator participation — current status</div>
+      <div class="q-text">My organisation actively participates in or is formally evaluating at least one drone service platform.</div>
+      <div class="likert" id="likert_op1"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+    </div>
+
+    <div class="q-block" id="qb_ca1">
+      <div class="q-num">CA1 · Client adoption — contract status</div>
+      <div class="q-text">My organisation has completed or is actively pursuing a platform-mediated drone service contract.</div>
+      <div class="likert" id="likert_ca1"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+    </div>
+  </div>
+
+  <!-- Q13b -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">Optional</span>
+      <span class="section-title">Commission model (operators only)</span>
+    </div>
+    <div class="q13b-block">
+      <div class="q13b-tag">Operators · Exploratory · Optional</div>
+      <div class="q-text">Q13b. What is the maximum acceptable platform commission as a percentage of mission revenue?</div>
+      <div class="commission-options">
+        <label class="commission-option"><input type="radio" name="q13b" value="lt5"><span class="commission-btn">&lt; 5%</span></label>
+        <label class="commission-option"><input type="radio" name="q13b" value="5-10"><span class="commission-btn">5–10%</span></label>
+        <label class="commission-option"><input type="radio" name="q13b" value="10-15"><span class="commission-btn">10–15%</span></label>
+        <label class="commission-option"><input type="radio" name="q13b" value="15-20"><span class="commission-btn">15–20%</span></label>
+        <label class="commission-option"><input type="radio" name="q13b" value="gt20"><span class="commission-btn">&gt; 20%</span></label>
+        <label class="commission-option"><input type="radio" name="q13b" value="na"><span class="commission-btn">Not applicable</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- BV OUTCOMES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge">Outcomes</span>
+      <span class="section-title">Platform business value</span>
+    </div>
+    <div class="intro-card">
+      The following statements concern <strong>outcomes</strong> your organisation has experienced or would expect from platform-mediated drone service adoption. Please assess independently of the platform capabilities described above.
+    </div>
+
+    <div class="q-block" id="qb_bv1">
+      <div class="q-num">BV1 · Business value — Overall impact</div>
+      <div class="q-text">The drone service platform creates measurable business value for my organisation (cost reduction, revenue increase, or decision-making improvement).</div>
+      <div class="likert" id="likert_bv1"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+    </div>
+
+    <div class="q-block" id="qb_bv2">
+      <div class="q-num">BV2 · Business value — Operational performance</div>
+      <div class="q-text">Platform-mediated drone services improve our operational performance in measurable terms (delivery time, inspection coverage, asset uptime, or cold ischaemia reduction for organ/tissue transport).</div>
+      <div class="likert" id="likert_bv2"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+    </div>
+
+    <div class="q-block" id="qb_bv3">
+      <div class="q-num">BV3 · Business value — Competitive position</div>
+      <div class="q-text">Using platform-mediated drone services improves my organisation's competitive or operational position relative to non-platform alternatives.</div>
+      <div class="likert" id="likert_bv3"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+    </div>
+
+    <div class="q-block" id="qb_bv4">
+      <div class="q-num">BV4 · Business value — C-suite justification</div>
+      <div class="q-text">The business case for platform adoption is financially justifiable to our senior leadership (ROI, cost-per-mission vs. traditional methods, or regulatory cost avoidance).</div>
+      <div class="likert" id="likert_bv4"></div>
+      <div class="likert-ends"><span>Completely disagree</span><span>Completely agree</span></div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-section">
+    <button class="submit-btn" onclick="submitForm()">Continue to Google Forms →</button>
+    <div class="submit-note">Clicking will open Google Forms to complete the survey. Your responses are anonymous and used solely for academic research at Nova IMS.</div>
+  </div>
+
+</div>
+
+<!-- THANK YOU -->
+<div id="thankyou" class="container">
+  <div class="ty-icon">✓</div>
+  <h2>Thank you for participating.</h2>
+  <p>Your responses contribute directly to understanding how platform business models can enable sustainable value creation in European drone services. Results will be published as part of the Master's dissertation at Nova IMS in 2027.</p>
+  <br>
+  <p style="font-size:13px; color: #aaa;">If you are open to a follow-up interview (30 min), please email <strong>andre.dias@novaims.unl.pt</strong></p>
+</div>
+
+<script>
+  const questions = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12'];
+  const outcomeQuestions = ['bv1','bv2','bv3','bv4'];
+  const optionalQuestions = ['q13','q14'];
+  const mediatorQuestions = ['op1','ca1']; // B2C — operators only, not validated
+  const responses = {};
+
+  function buildLikert(id) {
+    const container = document.getElementById('likert_' + id);
+    if (!container) return;
+    for (let v = 1; v <= 7; v++) {
+      const opt = document.createElement('label');
+      opt.className = 'likert-option';
+      opt.innerHTML = `<input type="radio" name="${id}" value="${v}"><span class="likert-btn">${v}</span>`;
+      opt.querySelector('input').addEventListener('change', () => {
+        responses[id] = v;
+        updateProgress();
+        const block = document.getElementById('qb' + id.replace('q',''));
+        block.classList.add('answered');
+        block.classList.remove('error');
+      });
+      container.appendChild(opt);
+    }
+  }
+
+  function updateProgress() {
+    const answered = questions.filter(q => responses[q] !== undefined).length;
+    const pct = Math.round((answered / 16) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${answered} of 16 answered`;
+  }
+
+  function submitForm() {
+    let valid = true;
+    questions.forEach(q => {
+      const num = q.replace('q','');
+      const block = document.getElementById('qb' + num);
+      if (responses[q] === undefined) {
+        block.classList.add('error');
+        valid = false;
+      }
+    });
+    const profile = document.getElementById('cv_profile').value;
+    if (!profile) { document.getElementById('cv_profile').style.borderColor = '#e05c5c'; valid = false; }
+    const segment = document.getElementById('cv_segment').value;
+    if (!segment) { document.getElementById('cv_segment').style.borderColor = '#e05c5c'; valid = false; }
+
+    if (!valid) {
+      const firstError = document.querySelector('.q-block.error, select[style*="e05c5c"]');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Collect all data
+    const data = {
+      profile, segment,
+      country: document.getElementById('cv_country').value,
+      orgSize: document.getElementById('cv_size').value,
+      ...responses,
+      q13b: document.querySelector('input[name="q13b"]:checked')?.value || 'not answered',
+      timestamp: new Date().toISOString()
+    };
+
+    // Redirect to Google Forms
+    window.location.href = 'https://forms.gle/9yMCMVnnzpkY5sYJA';
+  }
+
+  // Init
+  questions.forEach(q => buildLikert(q));
+  optionalQuestions.forEach(q => buildLikert(q));
+  mediatorQuestions.forEach(q => buildLikert(q));
+  outcomeQuestions.forEach(q => buildLikert(q));
+  updateProgress();
+</script>
+</body>
+</html>
